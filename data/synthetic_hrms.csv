@@ -1,0 +1,241 @@
+pseudo_id,company,posting_zone,weekly_duty_hours,days_since_last_leave,leave_requests_denied,hard_posting_months,night_shift_ratio,transfers_3yr,family_separation_months,sleep_hours_avg,pss10_score,top_driver,risk_score,risk_tier
+CAPF-9E593522,Alpha Coy,Peace,44.2,30,0,2,0.11,0,1,7.4,13.0,Elevated PSS-10 Score,17.8,Low
+CAPF-2B5981CB,Alpha Coy,Peace,44.4,26,0,2,0.1,0,3,6.7,9.0,Severe Sleep Deficit,18.2,Low
+CAPF-B71EFDE6,Alpha Coy,Peace,46.7,29,0,2,0.1,1,2,7.1,9.0,Severe Sleep Deficit,18.8,Low
+CAPF-6994C32B,Alpha Coy,Peace,42.6,25,1,2,0.12,0,6,7.8,,Elevated PSS-10 Score,20.7,Low
+CAPF-C9611796,Alpha Coy,Peace,42.7,28,0,1,0.1,0,3,6.8,10.0,Severe Sleep Deficit,16.7,Low
+CAPF-2D3232ED,Alpha Coy,Peace,44.5,44,0,0,0.16,0,0,7.7,9.0,High Night Shift Burden,16.7,Low
+CAPF-71E8A97A,Alpha Coy,Peace,45.0,48,1,0,0.16,1,3,8.5,7.0,Denied Leave Requests,18.5,Low
+CAPF-7BC50E1A,Alpha Coy,Peace,42.3,33,1,1,0.04,1,1,7.1,,Elevated PSS-10 Score,22.4,Low
+CAPF-6B040821,Alpha Coy,Peace,41.7,38,1,3,0.11,0,3,7.1,6.0,Severe Sleep Deficit,17.0,Low
+CAPF-E75CADAD,Alpha Coy,Peace,43.9,27,0,3,0.11,0,4,7.4,,Elevated PSS-10 Score,19.0,Low
+CAPF-BB85F729,Alpha Coy,Peace,43.0,11,0,1,0.12,1,1,7.5,9.0,Severe Sleep Deficit,14.1,Low
+CAPF-0ED4E4CF,Alpha Coy,Peace,40.1,45,0,2,0.15,0,4,7.9,7.0,High Night Shift Burden,14.1,Low
+CAPF-EEB2E71E,Alpha Coy,Peace,40.5,25,0,2,0.06,1,2,6.9,,Elevated PSS-10 Score,16.6,Low
+CAPF-41BC97AC,Alpha Coy,Peace,40.8,27,0,3,0.14,1,1,7.2,6.0,Severe Sleep Deficit,16.3,Low
+CAPF-D640DEA7,Alpha Coy,Peace,44.3,35,1,2,0.13,0,3,7.4,8.0,Severe Sleep Deficit,21.1,Low
+CAPF-C83A37BC,Alpha Coy,Peace,40.0,44,0,2,0.17,0,3,7.0,13.0,Severe Sleep Deficit,18.6,Low
+CAPF-7D103190,Alpha Coy,Peace,40.8,33,0,1,0.16,2,1,7.2,18.0,Elevated PSS-10 Score,16.8,Low
+CAPF-470030E1,Alpha Coy,Peace,45.4,32,0,3,0.11,2,2,7.3,,Elevated PSS-10 Score,19.3,Low
+CAPF-1210F3B9,Alpha Coy,Peace,40.7,25,0,3,0.15,0,4,7.3,,Elevated PSS-10 Score,18.0,Low
+CAPF-F8A88380,Alpha Coy,Peace,45.7,20,0,3,0.18,2,4,7.3,14.0,Elevated PSS-10 Score,21.0,Low
+CAPF-DEAACBAC,Alpha Coy,Peace,42.2,41,0,0,0.1,0,2,6.6,11.0,Severe Sleep Deficit,18.2,Low
+CAPF-5ABE8A7D,Alpha Coy,Peace,45.7,32,0,0,0.08,1,2,7.0,16.0,Elevated PSS-10 Score,21.0,Low
+CAPF-F52DF0D9,Alpha Coy,Peace,43.0,37,0,3,0.1,0,0,7.5,13.0,Elevated PSS-10 Score,17.8,Low
+CAPF-13DEC571,Alpha Coy,Peace,42.2,35,0,2,0.06,0,5,7.7,5.0,Extended Family Separation,13.5,Low
+CAPF-54429836,Alpha Coy,Peace,42.4,54,0,1,0.07,0,1,8.0,6.0,Leave Backlog,14.8,Low
+CAPF-8AD2B8FA,Alpha Coy,Peace,41.8,32,0,2,0.21,0,2,7.1,,Elevated PSS-10 Score,18.8,Low
+CAPF-FCD200FB,Alpha Coy,Peace,38.3,47,0,1,0.15,0,2,7.4,8.0,Severe Sleep Deficit,15.0,Low
+CAPF-C65D7E4C,Alpha Coy,Peace,41.8,24,0,2,0.11,2,2,7.0,5.0,Severe Sleep Deficit,13.8,Low
+CAPF-FBBF246F,Alpha Coy,Peace,44.4,29,0,1,0.15,0,3,7.3,13.0,Severe Sleep Deficit,19.2,Low
+CAPF-61CCA207,Alpha Coy,Peace,42.2,35,1,2,0.11,0,0,6.8,13.0,Severe Sleep Deficit,23.2,Low
+CAPF-4F0532D8,Alpha Coy,Peace,41.3,31,0,1,0.11,0,3,7.5,8.0,Severe Sleep Deficit,13.9,Low
+CAPF-9D03BE42,Alpha Coy,Peace,43.5,38,0,0,0.15,1,3,7.1,8.0,Severe Sleep Deficit,18.9,Low
+CAPF-A0566B6A,Alpha Coy,Peace,43.8,49,0,3,0.12,0,0,7.0,10.0,Severe Sleep Deficit,20.8,Low
+CAPF-EC9500C1,Alpha Coy,Peace,40.9,38,1,1,0.18,1,2,7.7,11.0,High Night Shift Burden,18.6,Low
+CAPF-008CDB14,Alpha Coy,Peace,46.6,43,0,2,0.15,0,2,7.3,13.0,Severe Sleep Deficit,21.0,Low
+CAPF-73B1C382,Alpha Coy,Peace,41.5,10,0,0,0.1,2,3,7.1,,Elevated PSS-10 Score,15.9,Low
+CAPF-1F830486,Alpha Coy,Peace,44.9,49,0,3,0.12,2,1,6.6,,Severe Sleep Deficit,24.3,Low
+CAPF-7ECFC2C6,Alpha Coy,Peace,43.7,10,0,0,0.08,2,1,7.5,,Elevated PSS-10 Score,15.3,Low
+CAPF-733F4595,Alpha Coy,Peace,39.6,38,0,2,0.09,1,1,7.3,,Elevated PSS-10 Score,18.7,Low
+CAPF-30F8499D,Alpha Coy,Peace,47.4,29,0,0,0.16,1,0,7.6,13.0,Elevated PSS-10 Score,17.5,Low
+CAPF-7807F286,Alpha Coy,Peace,45.2,30,0,2,0.1,2,4,7.3,12.0,Severe Sleep Deficit,19.4,Low
+CAPF-33B4F6EF,Alpha Coy,Peace,42.9,10,0,0,0.12,0,0,7.5,12.0,Elevated PSS-10 Score,13.9,Low
+CAPF-1257C284,Alpha Coy,Peace,40.5,38,0,0,0.1,0,0,6.7,9.0,Severe Sleep Deficit,18.5,Low
+CAPF-417D47EC,Alpha Coy,Peace,43.1,23,1,0,0.13,0,2,7.6,8.0,Denied Leave Requests,16.9,Low
+CAPF-79FDF210,Alpha Coy,Peace,48.9,28,0,1,0.15,1,0,6.9,10.0,Severe Sleep Deficit,20.3,Low
+CAPF-FBA6887E,Alpha Coy,Peace,43.5,22,0,1,0.06,0,0,7.2,11.0,Severe Sleep Deficit,17.5,Low
+CAPF-CF8F8A5C,Alpha Coy,Peace,43.0,49,0,2,0.18,0,2,7.1,8.0,Severe Sleep Deficit,20.0,Low
+CAPF-76EDAF42,Alpha Coy,Peace,47.8,15,0,0,0.14,0,1,7.1,,Elevated PSS-10 Score,19.8,Low
+CAPF-CC7D3698,Alpha Coy,Peace,43.1,22,0,3,0.11,2,0,7.5,,Elevated PSS-10 Score,20.0,Low
+CAPF-B7D9A211,Alpha Coy,Peace,47.0,43,0,1,0.09,0,0,7.3,11.0,Severe Sleep Deficit,19.6,Low
+CAPF-A5673BD0,Alpha Coy,Peace,40.2,35,0,2,0.11,0,1,7.7,8.0,Severe Sleep Deficit,14.9,Low
+CAPF-B6D6BED9,Alpha Coy,Peace,44.9,23,0,1,0.22,2,2,7.3,11.0,Severe Sleep Deficit,19.8,Low
+CAPF-71BB81E7,Alpha Coy,Peace,43.8,27,0,0,0.14,1,1,7.6,9.0,Severe Sleep Deficit,15.0,Low
+CAPF-331137B4,Alpha Coy,Peace,46.3,23,0,2,0.03,1,1,7.6,13.0,Elevated PSS-10 Score,18.1,Low
+CAPF-6E6669B4,Alpha Coy,Peace,39.3,45,0,3,0.15,2,5,6.9,8.0,Severe Sleep Deficit,17.1,Low
+CAPF-7B514D94,Alpha Coy,Peace,41.8,37,0,3,0.13,0,3,7.1,9.0,Severe Sleep Deficit,17.0,Low
+CAPF-902C28F0,Alpha Coy,Peace,45.2,48,0,2,0.09,0,0,7.4,13.0,Elevated PSS-10 Score,21.2,Low
+CAPF-BAB76F97,Alpha Coy,Peace,42.9,35,0,2,0.07,0,4,7.5,11.0,Severe Sleep Deficit,17.1,Low
+CAPF-9B74EA6C,Alpha Coy,Peace,47.7,48,0,2,0.08,2,1,8.3,12.0,Excessive Duty Hours,19.1,Low
+CAPF-C9218116,Alpha Coy,Peace,41.9,19,0,3,0.05,0,3,7.0,5.0,Severe Sleep Deficit,14.7,Low
+CAPF-383AE323,Bravo Coy,Semi-Field,50.6,72,1,8,0.38,2,4,6.6,,High Night Shift Burden,36.8,Moderate
+CAPF-862E6204,Bravo Coy,Semi-Field,60.0,79,0,5,0.37,1,13,5.7,22.0,Severe Sleep Deficit,39.7,Moderate
+CAPF-D8DB41A7,Bravo Coy,Semi-Field,55.9,32,0,10,0.3,2,4,7.2,20.0,Elevated PSS-10 Score,35.5,Moderate
+CAPF-3ABCD631,Bravo Coy,Semi-Field,49.0,61,1,9,0.31,0,3,6.7,16.0,Severe Sleep Deficit,34.7,Low
+CAPF-E21BE8A7,Bravo Coy,Semi-Field,52.3,83,0,4,0.37,2,2,7.2,13.0,High Night Shift Burden,31.1,Low
+CAPF-B2E915E5,Bravo Coy,Semi-Field,46.1,91,1,0,0.46,2,9,6.3,16.0,High Night Shift Burden,35.1,Moderate
+CAPF-5C9E90E4,Bravo Coy,Semi-Field,52.6,40,1,9,0.31,2,2,6.6,24.0,Elevated PSS-10 Score,38.0,Moderate
+CAPF-AC4506AC,Bravo Coy,Semi-Field,52.4,99,1,1,0.22,1,8,5.9,18.0,Severe Sleep Deficit,37.7,Moderate
+CAPF-47F1439F,Bravo Coy,Semi-Field,46.2,60,0,5,0.4,2,7,6.4,19.0,High Night Shift Burden,28.4,Low
+CAPF-08178E7C,Bravo Coy,Semi-Field,60.0,75,0,7,0.34,0,6,7.2,15.0,Excessive Duty Hours,39.2,Moderate
+CAPF-7745FA2D,Bravo Coy,Semi-Field,53.2,89,1,1,0.41,0,6,6.6,,High Night Shift Burden,36.1,Moderate
+CAPF-910A8ED5,Bravo Coy,Semi-Field,54.4,91,1,7,0.37,1,9,6.4,,Severe Sleep Deficit,40.1,Moderate
+CAPF-3E21C4B9,Bravo Coy,Semi-Field,51.4,92,2,3,0.36,0,7,6.1,21.0,Severe Sleep Deficit,40.7,Moderate
+CAPF-E73C5752,Bravo Coy,Semi-Field,52.9,35,1,12,0.34,1,8,6.3,21.0,Elevated PSS-10 Score,37.9,Moderate
+CAPF-FC6E214C,Bravo Coy,Semi-Field,59.5,70,3,15,0.28,1,3,5.8,13.0,Denied Leave Requests,48.9,Moderate
+CAPF-224052FE,Bravo Coy,Semi-Field,44.7,51,1,8,0.25,3,7,6.5,18.0,Severe Sleep Deficit,33.9,Low
+CAPF-3C625D15,Bravo Coy,Semi-Field,49.7,64,0,6,0.42,0,6,5.7,20.0,Severe Sleep Deficit,36.4,Moderate
+CAPF-ADAF5853,Bravo Coy,Semi-Field,49.6,91,0,18,0.4,1,6,6.6,19.0,Hard Posting Duration,40.1,Moderate
+CAPF-31EDB130,Bravo Coy,Semi-Field,50.9,60,0,12,0.24,1,8,5.8,10.0,Severe Sleep Deficit,34.1,Low
+CAPF-1B088149,Bravo Coy,Semi-Field,49.8,100,1,11,0.29,3,9,7.1,,Extended Family Separation,38.3,Moderate
+CAPF-A0D90D7F,Bravo Coy,Semi-Field,50.9,81,0,6,0.36,3,9,5.6,17.0,Severe Sleep Deficit,36.9,Moderate
+CAPF-435A5561,Bravo Coy,Semi-Field,53.8,125,1,9,0.45,2,7,6.5,16.0,High Night Shift Burden,42.6,Moderate
+CAPF-067BC45E,Bravo Coy,Semi-Field,52.0,62,0,7,0.33,3,10,6.3,15.0,Severe Sleep Deficit,36.0,Moderate
+CAPF-F983AD88,Bravo Coy,Semi-Field,47.2,74,2,9,0.27,1,8,6.3,23.0,Elevated PSS-10 Score,38.7,Moderate
+CAPF-A8FE532D,Bravo Coy,Semi-Field,54.6,73,0,3,0.44,3,7,6.5,19.0,High Night Shift Burden,36.3,Moderate
+CAPF-F95E0C12,Bravo Coy,Semi-Field,48.2,85,0,9,0.38,2,7,5.9,12.0,Severe Sleep Deficit,34.5,Low
+CAPF-9A6A17C1,Bravo Coy,Semi-Field,51.9,63,0,6,0.4,1,6,6.0,26.0,Elevated PSS-10 Score,36.9,Moderate
+CAPF-290A7564,Bravo Coy,Semi-Field,54.3,87,1,5,0.32,2,13,6.3,19.0,Extended Family Separation,41.2,Moderate
+CAPF-7CF0E187,Bravo Coy,Semi-Field,52.2,33,0,7,0.31,0,4,6.2,23.0,Elevated PSS-10 Score,34.8,Low
+CAPF-B017C50F,Bravo Coy,Semi-Field,49.8,68,0,14,0.39,0,11,6.5,18.0,High Night Shift Burden,37.0,Moderate
+CAPF-020994F9,Bravo Coy,Semi-Field,55.2,66,0,9,0.4,3,6,6.4,13.0,Severe Sleep Deficit,36.3,Moderate
+CAPF-A67FB001,Bravo Coy,Semi-Field,51.4,125,1,9,0.33,0,5,6.4,21.0,Elevated PSS-10 Score,42.2,Moderate
+CAPF-9BCD169B,Bravo Coy,Semi-Field,49.8,112,0,2,0.48,3,8,5.5,22.0,Severe Sleep Deficit,39.7,Moderate
+CAPF-793FA63E,Bravo Coy,Semi-Field,52.9,62,1,10,0.3,1,6,6.8,10.0,Excessive Duty Hours,36.3,Moderate
+CAPF-C9795B1E,Bravo Coy,Semi-Field,50.2,53,1,3,0.41,1,6,6.5,17.0,High Night Shift Burden,32.4,Low
+CAPF-F6188194,Bravo Coy,Semi-Field,50.6,105,0,15,0.39,0,9,6.9,21.0,Elevated PSS-10 Score,39.2,Moderate
+CAPF-9988B79E,Bravo Coy,Semi-Field,55.1,83,0,7,0.28,0,8,6.3,20.0,Severe Sleep Deficit,38.0,Moderate
+CAPF-02341B21,Bravo Coy,Semi-Field,49.4,78,0,12,0.35,2,4,6.5,14.0,Severe Sleep Deficit,35.7,Moderate
+CAPF-7BD866B4,Bravo Coy,Semi-Field,49.3,120,1,12,0.36,3,7,6.8,21.0,Elevated PSS-10 Score,42.1,Moderate
+CAPF-849D9CD6,Bravo Coy,Semi-Field,47.7,113,1,13,0.3,3,9,5.7,19.0,Severe Sleep Deficit,42.5,Moderate
+CAPF-9E36F086,Bravo Coy,Semi-Field,56.0,72,0,8,0.32,1,10,5.9,14.0,Severe Sleep Deficit,36.5,Moderate
+CAPF-BAB1E94A,Bravo Coy,Semi-Field,47.0,64,0,15,0.4,2,7,6.9,15.0,High Night Shift Burden,33.1,Low
+CAPF-FB2AAACB,Bravo Coy,Semi-Field,46.6,41,1,14,0.37,3,8,6.4,17.0,Severe Sleep Deficit,35.2,Moderate
+CAPF-AA82993D,Bravo Coy,Semi-Field,50.8,90,0,2,0.31,1,7,7.0,20.0,Elevated PSS-10 Score,30.8,Low
+CAPF-1392A584,Bravo Coy,Semi-Field,49.4,43,0,11,0.24,0,11,6.4,18.0,Severe Sleep Deficit,31.2,Low
+CAPF-7C11D36E,Bravo Coy,Semi-Field,51.4,90,1,9,0.29,3,8,5.7,,Severe Sleep Deficit,40.2,Moderate
+CAPF-060ED8D3,Bravo Coy,Semi-Field,47.1,62,1,7,0.42,1,4,7.4,13.0,High Night Shift Burden,31.1,Low
+CAPF-717E1B37,Bravo Coy,Semi-Field,50.3,87,0,9,0.31,2,10,5.5,18.0,Severe Sleep Deficit,38.1,Moderate
+CAPF-8E5886B1,Bravo Coy,Semi-Field,48.7,114,0,12,0.41,1,7,6.0,11.0,Severe Sleep Deficit,38.4,Moderate
+CAPF-770945D1,Bravo Coy,Semi-Field,49.5,55,0,6,0.3,1,5,6.7,21.0,Elevated PSS-10 Score,31.7,Low
+CAPF-B516A5E1,Bravo Coy,Semi-Field,44.5,86,0,11,0.48,2,8,6.3,19.0,High Night Shift Burden,33.5,Low
+CAPF-EFCF30C1,Bravo Coy,Semi-Field,48.3,79,0,6,0.42,3,4,6.1,21.0,Severe Sleep Deficit,35.2,Moderate
+CAPF-BDB267FD,Bravo Coy,Semi-Field,48.9,82,1,11,0.37,1,4,5.9,,Severe Sleep Deficit,39.0,Moderate
+CAPF-A3215384,Bravo Coy,Semi-Field,45.1,89,0,17,0.23,3,7,6.3,,Severe Sleep Deficit,35.4,Moderate
+CAPF-8EDF91F8,Bravo Coy,Semi-Field,53.5,91,0,8,0.26,0,4,7.0,17.0,Excessive Duty Hours,36.2,Moderate
+CAPF-DA5B13B1,Bravo Coy,Semi-Field,51.4,95,1,9,0.22,1,5,6.2,,Severe Sleep Deficit,39.7,Moderate
+CAPF-C8F16C0B,Bravo Coy,Semi-Field,45.2,63,1,10,0.26,0,10,6.9,16.0,Extended Family Separation,33.6,Low
+CAPF-631572AE,Bravo Coy,Semi-Field,49.5,68,0,6,0.3,1,7,6.3,19.0,Severe Sleep Deficit,34.5,Low
+CAPF-FF6082A6,Bravo Coy,Semi-Field,53.2,128,0,3,0.3,1,8,6.7,15.0,Leave Backlog,34.8,Low
+CAPF-9EA5737A,Bravo Coy,Semi-Field,54.5,60,0,3,0.33,0,4,6.3,10.0,Severe Sleep Deficit,35.0,Moderate
+CAPF-32946D4A,Charlie Coy,Hard / High-Altitude,66.4,140,1,24,0.75,2,17,4.8,33.0,High Night Shift Burden,63.6,Moderate
+CAPF-28AD3054,Charlie Coy,Hard / High-Altitude,69.1,153,1,24,0.67,5,12,4.7,29.0,Severe Sleep Deficit,70.5,High
+CAPF-391DF780,Charlie Coy,Hard / High-Altitude,65.1,173,1,20,0.71,3,14,4.5,30.0,Severe Sleep Deficit,63.9,Moderate
+CAPF-6C97D9FB,Charlie Coy,Hard / High-Altitude,70.3,145,2,26,0.49,3,21,5.5,32.0,Extended Family Separation,71.3,High
+CAPF-CE1E8022,Charlie Coy,Hard / High-Altitude,65.1,142,2,16,0.39,3,17,4.6,24.0,Severe Sleep Deficit,61.3,Moderate
+CAPF-D25125AA,Charlie Coy,Hard / High-Altitude,65.9,176,5,25,0.45,2,16,4.7,32.0,Denied Leave Requests,91.2,High
+CAPF-DBE0D70E,Charlie Coy,Hard / High-Altitude,71.2,168,3,27,0.4,4,15,4.7,,Excessive Duty Hours,75.7,High
+CAPF-9B78BBE1,Charlie Coy,Hard / High-Altitude,65.7,142,2,28,0.72,1,17,5.4,23.0,High Night Shift Burden,63.9,Moderate
+CAPF-55372855,Charlie Coy,Hard / High-Altitude,69.2,156,3,26,0.67,3,11,5.3,27.0,Excessive Duty Hours,82.5,High
+CAPF-4CCCD6C3,Charlie Coy,Hard / High-Altitude,67.0,147,4,28,0.52,1,15,4.5,32.0,Severe Sleep Deficit,87.1,High
+CAPF-F8CD1F34,Charlie Coy,Hard / High-Altitude,56.0,192,1,20,0.57,5,23,4.2,28.0,Extended Family Separation,60.6,Moderate
+CAPF-9B952341,Charlie Coy,Hard / High-Altitude,65.1,200,2,17,0.46,1,16,4.0,30.0,Severe Sleep Deficit,71.1,High
+CAPF-EC0DC590,Charlie Coy,Hard / High-Altitude,70.4,162,3,19,0.57,1,8,4.6,32.0,Severe Sleep Deficit,80.3,High
+CAPF-7D20F9BE,Charlie Coy,Hard / High-Altitude,62.7,177,3,24,0.56,1,15,4.9,32.0,Elevated PSS-10 Score,72.3,High
+CAPF-75E8F4B0,Charlie Coy,Hard / High-Altitude,64.5,167,1,12,0.67,2,17,4.7,32.0,Severe Sleep Deficit,60.8,Moderate
+CAPF-BA72C4B5,Charlie Coy,Hard / High-Altitude,60.6,152,3,26,0.44,4,15,4.5,31.0,Severe Sleep Deficit,68.3,High
+CAPF-C99848D8,Charlie Coy,Hard / High-Altitude,62.6,169,2,26,0.76,1,12,4.7,27.0,High Night Shift Burden,73.2,High
+CAPF-AEC21079,Charlie Coy,Hard / High-Altitude,68.9,229,1,31,0.59,1,14,5.0,26.0,Leave Backlog,79.8,High
+CAPF-F524E91F,Charlie Coy,Hard / High-Altitude,67.0,216,4,26,0.58,1,16,4.4,29.0,Severe Sleep Deficit,96.0,High
+CAPF-8B40EFFC,Charlie Coy,Hard / High-Altitude,67.6,145,4,15,0.6,5,18,4.3,,Severe Sleep Deficit,71.7,High
+CAPF-0842BA26,Charlie Coy,Hard / High-Altitude,65.5,182,2,20,0.62,2,17,4.8,31.0,Severe Sleep Deficit,69.6,High
+CAPF-8DAF8FDE,Charlie Coy,Hard / High-Altitude,62.5,180,2,25,0.55,3,13,5.0,30.0,Severe Sleep Deficit,68.0,High
+CAPF-B5EEF0C4,Charlie Coy,Hard / High-Altitude,62.7,202,3,31,0.58,1,19,4.9,28.0,Hard Posting Duration,80.6,High
+CAPF-0527CE2D,Charlie Coy,Hard / High-Altitude,64.0,107,3,24,0.7,3,20,4.2,27.0,Severe Sleep Deficit,68.4,High
+CAPF-8B9E5137,Charlie Coy,Hard / High-Altitude,69.8,127,2,30,0.45,5,13,4.8,,Excessive Duty Hours,63.5,Moderate
+CAPF-A7A0E853,Charlie Coy,Hard / High-Altitude,58.2,193,1,22,0.57,4,17,4.8,32.0,Elevated PSS-10 Score,61.3,Moderate
+CAPF-C87B8647,Charlie Coy,Hard / High-Altitude,67.9,223,1,15,0.55,2,19,5.5,29.0,Leave Backlog,64.3,Moderate
+CAPF-CA16BAD1,Charlie Coy,Hard / High-Altitude,66.8,153,3,26,0.7,1,17,5.0,31.0,High Night Shift Burden,82.7,High
+CAPF-820E4179,Charlie Coy,Hard / High-Altitude,64.0,113,4,31,0.75,3,15,4.0,31.0,Severe Sleep Deficit,83.6,High
+CAPF-6093DC51,Charlie Coy,Hard / High-Altitude,66.7,218,1,21,0.45,1,14,4.4,24.0,Severe Sleep Deficit,68.5,High
+CAPF-42ED3781,Charlie Coy,Hard / High-Altitude,63.1,147,1,30,0.52,4,17,4.4,28.0,Severe Sleep Deficit,63.5,Moderate
+CAPF-EBBF024F,Charlie Coy,Hard / High-Altitude,66.4,200,2,21,0.43,4,19,4.5,30.0,Severe Sleep Deficit,72.4,High
+CAPF-A4209CBE,Charlie Coy,Hard / High-Altitude,65.5,141,2,32,0.53,1,15,4.4,30.0,Severe Sleep Deficit,74.4,High
+CAPF-0804367E,Charlie Coy,Hard / High-Altitude,71.0,115,1,28,0.6,3,12,4.7,29.0,Excessive Duty Hours,65.6,High
+CAPF-9F688DB8,Charlie Coy,Hard / High-Altitude,76.0,153,1,25,0.48,5,12,5.1,33.0,Excessive Duty Hours,73.2,High
+CAPF-71D89828,Charlie Coy,Hard / High-Altitude,68.5,182,3,15,0.7,4,12,4.6,28.0,Severe Sleep Deficit,77.4,High
+CAPF-211A7253,Charlie Coy,Hard / High-Altitude,66.7,163,2,16,0.5,3,16,4.8,26.0,Severe Sleep Deficit,63.6,Moderate
+CAPF-8F7CA1DD,Charlie Coy,Hard / High-Altitude,66.5,153,2,24,0.54,1,15,5.4,31.0,Elevated PSS-10 Score,65.0,High
+CAPF-43CA07E2,Charlie Coy,Hard / High-Altitude,66.1,174,5,17,0.43,2,22,5.7,31.0,Denied Leave Requests,78.5,High
+CAPF-D7CAB30A,Charlie Coy,Hard / High-Altitude,62.5,141,1,18,0.49,4,23,4.3,,Extended Family Separation,56.7,Moderate
+CAPF-0CA10EA7,Charlie Coy,Hard / High-Altitude,67.6,194,2,22,0.57,2,17,5.5,28.0,Excessive Duty Hours,70.8,High
+CAPF-10BAC6A3,Charlie Coy,Hard / High-Altitude,68.9,156,2,24,0.62,3,18,4.4,30.0,Severe Sleep Deficit,70.2,High
+CAPF-1457C2AC,Charlie Coy,Hard / High-Altitude,70.5,174,5,30,0.56,1,16,5.2,,Denied Leave Requests,91.5,High
+CAPF-485060D2,Charlie Coy,Hard / High-Altitude,66.4,156,3,20,0.44,2,14,5.1,31.0,Elevated PSS-10 Score,70.5,High
+CAPF-983CE6E8,Charlie Coy,Hard / High-Altitude,69.5,190,4,20,0.58,2,13,4.6,22.0,Severe Sleep Deficit,84.9,High
+CAPF-3C983CBF,Charlie Coy,Hard / High-Altitude,72.0,168,1,24,0.51,1,19,4.4,,Severe Sleep Deficit,68.5,High
+CAPF-A60230F5,Charlie Coy,Hard / High-Altitude,65.5,107,3,31,0.45,2,24,4.1,27.0,Extended Family Separation,72.9,High
+CAPF-37868D8F,Charlie Coy,Hard / High-Altitude,69.6,138,4,21,0.67,2,14,4.8,26.0,Excessive Duty Hours,81.2,High
+CAPF-2851A255,Charlie Coy,Hard / High-Altitude,64.1,168,2,29,0.49,1,11,4.3,27.0,Severe Sleep Deficit,73.9,High
+CAPF-69E9CCA6,Charlie Coy,Hard / High-Altitude,65.9,196,3,24,0.78,3,18,4.3,30.0,Severe Sleep Deficit,85.4,High
+CAPF-5E35B1FA,Charlie Coy,Hard / High-Altitude,66.8,173,1,28,0.7,1,17,4.6,21.0,Severe Sleep Deficit,67.8,High
+CAPF-00F03078,Charlie Coy,Hard / High-Altitude,64.4,131,1,22,0.73,4,15,4.9,33.0,High Night Shift Burden,63.2,Moderate
+CAPF-0F0F2C08,Charlie Coy,Hard / High-Altitude,67.9,140,3,20,0.64,3,16,4.2,32.0,Severe Sleep Deficit,74.7,High
+CAPF-12AE561E,Charlie Coy,Hard / High-Altitude,60.7,133,1,23,0.48,3,16,4.6,29.0,Severe Sleep Deficit,59.5,Moderate
+CAPF-F6EC97F5,Charlie Coy,Hard / High-Altitude,70.5,146,3,23,0.6,1,19,4.4,21.0,Severe Sleep Deficit,76.7,High
+CAPF-ACBA3D32,Charlie Coy,Hard / High-Altitude,67.1,169,1,25,0.6,3,16,4.0,28.0,Severe Sleep Deficit,73.8,High
+CAPF-806C8D74,Charlie Coy,Hard / High-Altitude,68.5,169,1,18,0.52,1,20,5.0,25.0,Extended Family Separation,62.7,Moderate
+CAPF-E6231BF9,Charlie Coy,Hard / High-Altitude,61.6,215,2,23,0.63,3,13,5.6,23.0,Leave Backlog,64.7,Moderate
+CAPF-4419AA06,Charlie Coy,Hard / High-Altitude,64.5,174,2,13,0.73,1,15,4.1,31.0,Severe Sleep Deficit,66.8,High
+CAPF-5C425707,Charlie Coy,Hard / High-Altitude,60.4,181,2,25,0.58,5,16,4.1,25.0,Severe Sleep Deficit,68.9,High
+CAPF-091310FB,Delta Coy,Semi-Field,44.2,75,0,5,0.42,0,1,6.9,18.0,High Night Shift Burden,27.9,Low
+CAPF-9484CB57,Delta Coy,Peace,48.2,37,0,16,0.24,0,2,5.6,8.0,Severe Sleep Deficit,31.3,Low
+CAPF-D779E5B4,Delta Coy,Semi-Field,39.7,90,1,0,0.35,1,5,5.9,,Severe Sleep Deficit,30.0,Low
+CAPF-E3559382,Delta Coy,Peace,41.3,117,0,14,0.27,0,8,6.3,21.0,Elevated PSS-10 Score,35.1,Moderate
+CAPF-D535457E,Delta Coy,Semi-Field,41.7,61,0,3,0.16,1,5,6.9,20.0,Elevated PSS-10 Score,22.8,Low
+CAPF-93F8AA23,Delta Coy,Peace,55.2,32,1,0,0.29,1,6,6.2,,Severe Sleep Deficit,34.1,Low
+CAPF-561FDE60,Delta Coy,Semi-Field,45.3,33,0,9,0.15,2,1,5.8,18.0,Severe Sleep Deficit,29.4,Low
+CAPF-1760FC2B,Delta Coy,Peace,52.9,54,2,13,0.09,1,11,6.7,17.0,Extended Family Separation,39.2,Moderate
+CAPF-04B04026,Delta Coy,Semi-Field,52.3,19,0,10,0.34,0,12,8.0,17.0,Extended Family Separation,27.3,Low
+CAPF-E1AA45EA,Delta Coy,Peace,54.4,89,0,7,0.31,2,3,6.8,,Excessive Duty Hours,35.4,Moderate
+CAPF-BC5D45B2,Delta Coy,Semi-Field,51.2,83,1,5,0.33,1,7,7.0,13.0,High Night Shift Burden,35.1,Moderate
+CAPF-A751866C,Delta Coy,Peace,48.7,74,0,10,0.32,2,11,6.5,13.0,Extended Family Separation,33.2,Low
+CAPF-B11356E4,Delta Coy,Semi-Field,38.2,92,0,0,0.16,3,9,7.7,15.0,Extended Family Separation,17.9,Low
+CAPF-2C78BE00,Delta Coy,Peace,43.9,24,1,2,0.41,0,3,7.1,23.0,Elevated PSS-10 Score,25.6,Low
+CAPF-7A0CD738,Delta Coy,Semi-Field,48.2,46,1,11,0.4,0,10,6.2,13.0,Severe Sleep Deficit,34.7,Low
+CAPF-8A268456,Delta Coy,Peace,50.7,60,0,0,0.27,1,10,6.1,12.0,Severe Sleep Deficit,31.0,Low
+CAPF-B81E48C5,Delta Coy,Semi-Field,41.5,43,0,0,0.25,0,6,6.5,11.0,Severe Sleep Deficit,19.7,Low
+CAPF-076A29F9,Delta Coy,Peace,48.6,67,0,14,0.39,1,8,5.8,18.0,Severe Sleep Deficit,38.5,Moderate
+CAPF-A689A63C,Delta Coy,Semi-Field,52.3,18,2,8,0.29,0,11,6.9,11.0,Extended Family Separation,36.0,Moderate
+CAPF-DC769246,Delta Coy,Peace,41.3,76,0,5,0.31,1,2,6.4,16.0,Severe Sleep Deficit,26.7,Low
+CAPF-9BC9F1DF,Delta Coy,Semi-Field,46.8,17,1,14,0.4,1,3,6.7,16.0,High Night Shift Burden,32.3,Low
+CAPF-BD2CA355,Delta Coy,Peace,45.5,37,0,5,0.19,2,6,6.8,8.0,Severe Sleep Deficit,22.5,Low
+CAPF-39339ECF,Delta Coy,Semi-Field,53.3,86,0,5,0.2,2,2,5.7,16.0,Severe Sleep Deficit,37.5,Moderate
+CAPF-DCB40E03,Delta Coy,Peace,59.7,40,0,2,0.43,1,3,7.0,13.0,Excessive Duty Hours,33.4,Low
+CAPF-51F1D371,Delta Coy,Semi-Field,45.5,62,0,3,0.4,1,4,6.3,18.0,Severe Sleep Deficit,29.2,Low
+CAPF-171891A1,Delta Coy,Peace,45.5,71,0,0,0.18,1,0,5.7,17.0,Severe Sleep Deficit,28.9,Low
+CAPF-9F0A597D,Delta Coy,Semi-Field,43.3,23,0,4,0.17,1,6,6.3,,Severe Sleep Deficit,22.8,Low
+CAPF-4527CA57,Delta Coy,Peace,47.1,106,1,1,0.31,1,5,7.5,13.0,Leave Backlog,31.1,Low
+CAPF-C456E6EC,Delta Coy,Semi-Field,47.9,53,0,0,0.32,0,0,6.2,19.0,Severe Sleep Deficit,30.8,Low
+CAPF-A5BB5703,Delta Coy,Peace,55.7,15,1,6,0.13,2,1,6.6,10.0,Excessive Duty Hours,32.4,Low
+CAPF-C4F67D48,Delta Coy,Semi-Field,51.2,39,0,10,0.24,0,0,6.7,14.0,Severe Sleep Deficit,30.1,Low
+CAPF-089B8FED,Delta Coy,Peace,56.3,89,0,12,0.27,3,4,7.4,,Excessive Duty Hours,37.6,Moderate
+CAPF-91B4497A,Delta Coy,Semi-Field,45.0,60,0,4,0.35,2,3,6.6,20.0,Elevated PSS-10 Score,27.5,Low
+CAPF-C869A494,Delta Coy,Peace,43.6,42,0,2,0.24,1,8,7.3,17.0,Elevated PSS-10 Score,19.9,Low
+CAPF-4A57BC01,Delta Coy,Semi-Field,50.3,104,0,8,0.41,3,6,6.0,21.0,Severe Sleep Deficit,39.4,Moderate
+CAPF-4D362965,Delta Coy,Peace,49.8,58,2,14,0.37,3,11,6.4,11.0,Severe Sleep Deficit,39.0,Moderate
+CAPF-662652ED,Delta Coy,Semi-Field,45.2,42,0,6,0.35,0,6,6.2,20.0,Severe Sleep Deficit,28.2,Low
+CAPF-C082F9E5,Delta Coy,Peace,45.7,85,1,6,0.32,1,7,5.9,17.0,Severe Sleep Deficit,34.4,Low
+CAPF-99886744,Delta Coy,Semi-Field,54.2,77,1,1,0.4,1,4,6.8,12.0,High Night Shift Burden,35.7,Moderate
+CAPF-A7DF4067,Delta Coy,Peace,52.4,53,1,7,0.29,0,3,6.6,20.0,Elevated PSS-10 Score,36.0,Moderate
+CAPF-ED1AF644,Delta Coy,Semi-Field,43.9,55,0,12,0.2,1,1,6.9,21.0,Elevated PSS-10 Score,29.5,Low
+CAPF-88E3E531,Delta Coy,Peace,50.9,92,0,10,0.29,3,11,6.2,8.0,Severe Sleep Deficit,35.0,Moderate
+CAPF-2B92D245,Delta Coy,Semi-Field,50.8,15,0,11,0.31,2,12,6.2,,Severe Sleep Deficit,33.0,Low
+CAPF-1ADC78D9,Delta Coy,Peace,49.0,26,1,0,0.35,0,9,7.5,17.0,High Night Shift Burden,25.0,Low
+CAPF-414EBE96,Delta Coy,Semi-Field,53.8,75,0,13,0.35,4,1,6.3,,Severe Sleep Deficit,38.9,Moderate
+CAPF-2FBA62F1,Delta Coy,Peace,57.8,106,0,1,0.25,4,7,6.0,,Severe Sleep Deficit,38.2,Moderate
+CAPF-80C78328,Delta Coy,Semi-Field,50.4,64,0,3,0.24,4,3,6.4,12.0,Severe Sleep Deficit,28.9,Low
+CAPF-044B6E6B,Delta Coy,Peace,46.5,54,0,0,0.21,1,1,6.0,13.0,Severe Sleep Deficit,25.1,Low
+CAPF-E3270B0B,Delta Coy,Semi-Field,46.7,67,0,4,0.29,1,0,6.4,21.0,Elevated PSS-10 Score,30.7,Low
+CAPF-31E03868,Delta Coy,Peace,49.9,137,0,0,0.34,1,0,6.3,9.0,Leave Backlog,32.0,Low
+CAPF-446E8C71,Delta Coy,Semi-Field,58.2,84,2,12,0.27,3,11,6.5,6.0,Excessive Duty Hours,42.3,Moderate
+CAPF-C6281591,Delta Coy,Peace,53.8,51,0,3,0.06,1,6,5.7,13.0,Severe Sleep Deficit,34.9,Low
+CAPF-AB2AE602,Delta Coy,Semi-Field,50.5,19,0,1,0.3,1,2,6.1,16.0,Severe Sleep Deficit,26.8,Low
+CAPF-402E5B79,Delta Coy,Peace,43.5,68,0,3,0.38,0,9,6.6,12.0,High Night Shift Burden,25.8,Low
+CAPF-632C4EAD,Delta Coy,Semi-Field,45.6,43,1,7,0.3,2,0,6.1,,Severe Sleep Deficit,30.6,Low
+CAPF-5153EFE7,Delta Coy,Peace,45.7,41,1,13,0.24,0,0,6.2,12.0,Severe Sleep Deficit,34.2,Low
+CAPF-2A1A6018,Delta Coy,Semi-Field,46.0,30,0,9,0.28,1,0,7.5,13.0,High Night Shift Burden,23.8,Low
+CAPF-CE806A3E,Delta Coy,Peace,41.2,53,0,3,0.29,1,4,5.8,12.0,Severe Sleep Deficit,25.5,Low
+CAPF-54986017,Delta Coy,Semi-Field,50.6,49,0,9,0.44,2,10,6.6,11.0,High Night Shift Burden,30.4,Low
+CAPF-C10C3BE2,Delta Coy,Peace,49.5,69,1,13,0.36,1,2,7.1,,High Night Shift Burden,37.8,Moderate

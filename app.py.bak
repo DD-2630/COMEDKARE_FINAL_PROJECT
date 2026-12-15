@@ -1,0 +1,1044 @@
+"""SAHAYAK-AI | Predictive Personnel Stress & Welfare Monitoring System
+
+A Privacy-First, Explainable ML Dashboard for CAPF Welfare Officers.
+Run with: streamlit run app.py
+"""
+
+import os
+import sys
+import datetime as dt
+from typing import Any, Dict, List
+
+import numpy as np
+import pandas as pd
+import plotly.graph_objects as go
+import streamlit as st
+import joblib
+
+# Add repo root to Python path
+REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+
+from core.privacy import pseudonymize_id, has_permission, ROLE_PERMISSIONS
+from core.pss10 import score_pss10, PSS10_QUESTIONS, SCALE_OPTIONS
+from core.interventions import generate_recommendations
+from core.database import (
+    init_db, get_all_personnel, get_personnel_by_pseudo_id,
+    log_self_assessment, log_intervention, get_intervention_logs,
+    update_personnel_assessment, get_counselor_requests, DEFAULT_DB_PATH
+)
+from ui.styles import render_kpi_card, render_tactical_header, render_unit_strain_advisory
+
+# ============================================================================
+# Page Configuration & Custom CSS
+# ============================================================================
+st.set_page_config(
+    page_title="SAHAYAK-AI | Personnel Welfare Monitor",
+    layout="wide",
+    initial_sidebar_state="expanded",
+    page_icon="🛡️",
+)
+
+# Custom CSS for tactical dark-navy dashboard with GitHub-Dev-style animations
+st.markdown("""
+<style>
+    /* Global Tactical Dark-Navy Theme */
+    .stApp {
+        background: #04122c;
+        background: radial-gradient(circle at 50% 0%, #0B1120 0%, #04122c 100%);
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    /* Ambient Dev Grid & Spotlight - Tactical dot-grid background */
+    .stApp::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: radial-gradient(#1e293b 1px, transparent 1px);
+        background-size: 40px 40px;
+        opacity: 0.3;
+        z-index: -1;
+    }
+
+    /* Top-center cyan/indigo ambient glow */
+    .stApp::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 600px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
+        filter: blur(80px);
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    /* Remove default Streamlit clutter - but keep sidebar toggle visible */
+    #MainMenu { visibility: hidden; }
+    footer { visibility: hidden; }
+    [data-testid="stDeployButton"] { visibility: hidden; }
+
+    /* Ensure sidebar toggle button is visible with high z-index */
+    [data-testid="stSidebarCollapsedControl"], .stSidebarCollapseButton {
+        z-index: 9999 !important;
+    }
+    [data-testid="collapsedControl"] {
+        visibility: visible !important;
+        z-index: 9999 !important;
+    }
+    header[data-testid="stHeader"] {
+        visibility: visible !important;
+        z-index: 998 !important;
+    }
+
+    /* Modern Tactical Cards with hover effects */
+    .tactical-card {
+        background: #111827;
+        border: 1px solid rgba(148,163,184,0.18);
+        border-radius: 14px;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    .tactical-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    /* Border Shimmer Effect */
+    .tactical-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(56,189,248,0.2), transparent);
+        transition: left 0.4s ease;
+        border-radius: 14px;
+    }
+    .tactical-card:hover::before {
+        left: 100%;
+    }
+
+    /* Risk Status Pills */
+    .risk-pill { padding: 4px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
+    .risk-low { background: rgba(16,185,129,0.15); color: #10B981; border: 1px solid rgba(16,185,129,0.2); }
+    .risk-moderate { background: rgba(245,158,11,0.15); color: #F59E0B; border: 1px solid rgba(245,158,11,0.2); }
+    .risk-high { background: rgba(239,68,68,0.15); color: #EF4444; border: 1px solid rgba(239,68,68,0.2); }
+
+    /* Glassmorphic Privacy Banner */
+    .privacy-banner {
+        background: rgba(16,185,129,0.05);
+        border: 1px solid rgba(16,185,129,0.1);
+        padding: 1rem;
+        border-radius: 12px;
+        color: #A7F3D0;
+        font-size: 0.9rem;
+        backdrop-filter: blur(10px);
+        border-left: 4px solid #10B981;
+    }
+
+    /* Recommendation Card Priority Styles (Dark Theme) with hover */
+    .recommendation-card {
+        border-left: 4px solid #10B981;
+        padding: 1rem;
+        margin: 0.75rem 0;
+        border-radius: 0 12px 12px 0;
+        border: 1px solid rgba(148,163,184,0.15);
+        background: rgba(16,185,129,0.08);
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    .recommendation-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    .priority-preventive {
+        border-left-color: #10B981;
+        background: rgba(16,185,129,0.1);
+    }
+    .priority-recommended {
+        border-left-color: #F59E0B;
+        background: rgba(245,158,11,0.1);
+    }
+    .priority-urgent {
+        border-left-color: #EF4444;
+        background: rgba(239,68,68,0.1);
+    }
+
+    /* Staggered Entrance Animation Keyframes */
+    @keyframes fadeSlideUp {
+        0% { opacity: 0; transform: translateY(24px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Animation delays for staggered entrance */
+    .stagger-1 { animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards; opacity: 0; }
+    .stagger-2 { animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards; opacity: 0; }
+    .stagger-3 { animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards; opacity: 0; }
+    .stagger-4 { animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards; opacity: 0; }
+
+    /* Plotly charts animate via nth-of-type within the main content flow (Streamlit
+       sanitizes per-markdown blocks, so wrapper divs cannot span st.plotly_chart calls).
+       Charts fade+rise in sequence; keyframes defined below, selectors scoped to main. */
+    section.main [data-testid="stPlotlyChart"],
+    div[data-testid="stPlotlyChart"] {
+        animation: fadeSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    /* Live Telemetry Pulse Animation */
+    @keyframes pulseBeacon {
+        0% { opacity: 1; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+        50% { opacity: 1; box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+        100% { opacity: 1; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .pulse-active {
+        animation: pulseBeacon 2s infinite;
+    }
+
+    /* Header Shimmer Line Animation */
+    @keyframes shimmerLine {
+        0% { background-position: -200% 0; }
+        100% { background-position: 200% 0; }
+    }
+    .shimmer-gradient {
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        background-size: 200% 100%;
+        animation: shimmerLine 3s linear infinite;
+    }
+
+    /* Animated Stress Meter Fill Bar (animates from 0 to the element's inline width) */
+    @keyframes fillBar {
+        from { width: 0%; }
+    }
+
+    .stress-bar-fill {
+        background: linear-gradient(90deg, #10B981 0%, #F59E0B 50%, #EF4444 100%);
+        border-radius: 10px;
+        height: 100%;
+        animation: fillBar 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Primary Action Button Hover Scale */
+    .action-btn-primary {
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .action-btn-primary:hover {
+        transform: scale(1.02);
+        box-shadow: 0 6px 24px rgba(56, 189, 248, 0.3);
+    }
+
+    /* Card Hover Lift Effect */
+    .hover-lift {
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .hover-lift:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+
+    /* Smooth Plotly Transitions */
+    .plotly .main-svg {
+        transition: all 0.5s ease;
+    }
+
+    /* Sidebar enhancements */
+    .stSidebar {
+        background: #0F172A;
+        border-right: 1px solid rgba(148,163,184,0.2);
+    }
+    .stSidebar .css-1d391lg {
+        background: #0F172A;
+    }
+
+    /* Sidebar title & privacy badges */
+    .main-header {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #FFFFFF;
+        letter-spacing: 0.02em;
+    }
+    .main-header small {
+        color: #94A3B8;
+        font-weight: 500;
+    }
+    .privacy-badge {
+        display: inline-block;
+        background: rgba(16,185,129,0.12);
+        color: #6EE7B7;
+        padding: 3px 10px;
+        border-radius: 8px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        border: 1px solid rgba(16,185,129,0.2);
+    }
+</style>
+""", unsafe_allow_html=True)
+
+# Render Tactical Header
+render_tactical_header()
+
+# ============================================================================
+# Sidebar Controls & Role Selection
+# ============================================================================
+with st.sidebar:
+    st.markdown("<div class='main-header'>SAHAYAK-AI<br><small style='font-size:0.75rem;'>Privacy-First Predictive Welfare Monitor</small></div>", unsafe_allow_html=True)
+    st.markdown("<div style='margin-top:0.5rem; margin-bottom:1rem;'>" +
+                "<span class='privacy-badge'>✓ No External APIs</span> " +
+                "<span class='privacy-badge'>✓ Zero Cloud</span></div>", unsafe_allow_html=True)
+
+    st.markdown("---")
+    st.markdown("#### 🔐 Demo Role Selector")
+    role = st.radio(
+        "Select View",
+        [
+            "Personnel (Jawan) — Mobile Self-Check-In",
+            "Commander — Unit Readiness Dashboard (Aggregated)",
+            "Welfare Officer — Pseudonymized Triage & Alerts",
+            "System Audit — ML Performance, SHAP & Research"
+        ],
+        index=0,
+        label_visibility="collapsed"
+    )
+
+    st.markdown("---")
+    st.markdown("#### 🛡️ Privacy Guarantee")
+    role_clean = role.split(" — ")[0]
+    if "Personnel" in role_clean:
+        st.success("You can submit PSS-10 & view your own feedback.")
+        st.info("Your identity is hashed via SHA-256. Individual responses hidden from commanders.")
+    elif "Commander" in role_clean:
+        st.warning("Aggregated-only view. Individual identities are hidden.")
+    elif "Welfare Officer" in role_clean:
+        st.info("Pseudonymized triage with SHAP explanations. No raw service numbers displayed.")
+    else:
+        st.info("System metrics & research insights.")
+
+# ============================================================================
+# ML Model Loading
+# ============================================================================
+@st.cache_resource
+def load_model_artifacts():
+    """Load trained model, SHAP explainer, and metrics."""
+    model_path = os.path.join(REPO_ROOT, "ml", "artifacts", "stress_model.joblib")
+    explainer_path = os.path.join(REPO_ROOT, "ml", "artifacts", "explainer.joblib")
+    metrics_path = os.path.join(REPO_ROOT, "ml", "artifacts", "metrics.json")
+
+    model = joblib.load(model_path)
+    explainer = joblib.load(explainer_path)
+    import json
+    with open(metrics_path, "r") as f:
+        metrics = json.load(f)
+    return model, explainer, metrics
+
+model, explainer, metrics = load_model_artifacts()
+
+FEATURE_COLS = [
+    "weekly_duty_hours", "days_since_last_leave", "leave_requests_denied",
+    "hard_posting_months", "night_shift_ratio", "transfers_3yr",
+    "family_separation_months", "sleep_hours_avg", "pss10_score"
+]
+
+FEATURE_NAMES_MAP = {
+    "weekly_duty_hours": "Weekly Duty Hours",
+    "days_since_last_leave": "Days Since Last Leave",
+    "leave_requests_denied": "Denied Leave Requests",
+    "hard_posting_months": "Hard Posting Tenure (Mos)",
+    "night_shift_ratio": "Night Shift Ratio",
+    "transfers_3yr": "Transfers in 3 Years",
+    "family_separation_months": "Family Separation (Mos)",
+    "sleep_hours_avg": "Average Sleep Hours",
+    "pss10_score": "PSS-10 Stress Score",
+}
+
+# Initialize database
+init_db(DEFAULT_DB_PATH)
+
+# ============================================================================
+# Helper Functions
+# ============================================================================
+def predict_risk(row: pd.Series) -> tuple:
+    """Predict risk tier and score for a personnel record."""
+    X = row[FEATURE_COLS].to_frame().T
+    if pd.isna(row.get("pss10_score", None)):
+        X["pss10_score"] = 17.0  # median imputation
+
+    probs = model.predict_proba(X)[0]
+    risk_index = round((0.0 * probs[0] + 0.5 * probs[1] + 1.0 * probs[2]) * 100, 1)
+    pred_tier = ["Low", "Moderate", "High"][np.argmax(probs)]
+    return risk_index, pred_tier
+
+def get_shap_drivers(row: pd.Series) -> List[Dict]:
+    """Get SHAP drivers for a record."""
+    X = row[FEATURE_COLS].to_frame().T
+    if pd.isna(row.get("pss10_score", None)):
+        X["pss10_score"] = 17.0
+
+    shap_vals = explainer(X)
+    if hasattr(shap_vals, "values"):
+        vals = shap_vals.values
+        if vals.ndim == 3:
+            high_risk_shap = vals[0, :, 2]
+        else:
+            high_risk_shap = vals[0, :]
+    else:
+        vals = shap_vals
+        if vals.ndim == 3:
+            high_risk_shap = vals[0, :, 2]
+        else:
+            high_risk_shap = vals
+
+    drivers = []
+    for col, shap_val in zip(FEATURE_COLS, high_risk_shap):
+        drivers.append({
+            "feature": col,
+            "feature_name": FEATURE_NAMES_MAP.get(col, col),
+            "shap_value": float(shap_val),
+            "raw_value": float(row.get(col, 0))
+        })
+    drivers.sort(key=lambda x: abs(x["shap_value"]), reverse=True)
+    return drivers
+
+# ============================================================================
+# View 1: Personnel (Jawan) — Mobile Self-Check-In
+# ============================================================================
+if "Personnel" in role:
+    st.markdown("<h1 style='margin-top:0; color:#E2E8F0;'>👤 Personnel Self-Check-In</h1>", unsafe_allow_html=True)
+    st.markdown("<p style='color:#94A3B8;'>Secure, anonymous PSS-10 screening for CAPF personnel</p>", unsafe_allow_html=True)
+
+    # Mobile App Mockup Container
+    st.markdown("""
+    <div style='
+        max-width: 480px; margin: 0 auto;
+        background: #0B1120;
+        border: 1px solid rgba(148,163,184,0.25);
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    '>
+        <div style='display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; padding-bottom:1rem; border-bottom:1px solid rgba(148,163,184,0.15);'>
+            <div style='display:flex; align-items:center; gap:8px; color:#38BDF8;'>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                <span style="font-weight:600;">SAHAYAK-AI</span>
+            </div>
+            <span style='background:rgba(16,185,129,0.15); color:#10B981; padding:4px 10px; border-radius:12px; font-size:11px; font-weight:600;'>🔒 SHA-256 PSEUDONYMIZED</span>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    col1, col2, col3 = st.columns([1, 2, 1])
+    with col2:
+        # Input: Service Number
+        st.subheader("Step 1: Service Identification")
+        service_num = st.text_input(
+            "Service Number (e.g., CAPF-2024-0101)",
+            placeholder="Enter your service number",
+            key="service_num"
+        )
+
+        if service_num:
+            pseudo_id = pseudonymize_id(service_num)
+            st.markdown(f"""
+            <div class='privacy-banner' style='margin:0.5rem 0;'>
+                <strong>✓ Your identity is hashed before storage.</strong><br>
+                Pseudonymized Token: <code style='font-size:1.1rem; font-weight:600;'>{pseudo_id}</code><br>
+                Your Commander <em>never</em> sees your individual answers.
+            </div>
+            """, unsafe_allow_html=True)
+
+        # Company selector
+        st.subheader("Step 2: Your Assignment")
+        company = st.selectbox("Company", ["Alpha Coy", "Bravo Coy", "Charlie Coy", "Delta Coy"], key="company")
+
+        # PSS-10 Questions
+        st.subheader("Step 3: Perceived Stress Scale (PSS-10)")
+        st.markdown("<small>Rate how often in the last month... (0=Never, 4=Very Often)</small>", unsafe_allow_html=True)
+
+        responses = []
+        for q in PSS10_QUESTIONS:
+            col_a, col_b = st.columns([3, 1])
+            with col_a:
+                st.markdown(f"<small>{q['text']}</small>", unsafe_allow_html=True)
+            with col_b:
+                resp = st.radio(
+                    f"Q{q['id']}",
+                    options=[opt[0] for opt in SCALE_OPTIONS],
+                    format_func=lambda x: str(x),
+                    key=f"pss_{q['id']}"
+                )
+                responses.append(resp)
+
+        # Optional counselor callback
+        requested_counselor = st.checkbox(
+            "☐ I would like a confidential callback from a Welfare Counselor",
+            help="Your request is logged under pseudonymized token only"
+        )
+
+        # Submit button with hover scale effect
+        submit_btn = st.button("🔒 Submit Self-Check-In", type="primary", width="stretch", help="Click to submit your anonymous self-check-in")
+        if submit_btn:
+            if not service_num:
+                st.error("Please enter your service number")
+            else:
+                try:
+                    # Score PSS-10
+                    pss_result = score_pss10(responses)
+
+                    # Get existing HR data or create from responses
+                    existing = get_personnel_by_pseudo_id(pseudo_id)
+                    if existing:
+                        row = pd.Series(existing)
+                    else:
+                        row = pd.Series({
+                            "pseudo_id": pseudo_id,
+                            "company": company,
+                            "posting_zone": "Peace",
+                            "weekly_duty_hours": 48.0,
+                            "days_since_last_leave": 30,
+                            "leave_requests_denied": 0,
+                            "hard_posting_months": 0,
+                            "night_shift_ratio": 0.2,
+                            "transfers_3yr": 1,
+                            "family_separation_months": 2,
+                            "sleep_hours_avg": 6.5,
+                            "pss10_score": pss_result["total_score"],
+                        })
+
+                    # Impute PSS-10
+                    row["pss10_score"] = pss_result["total_score"]
+
+                    # Predict risk
+                    risk_score, risk_tier = predict_risk(row)
+                    drivers = get_shap_drivers(row)
+                    top_driver = drivers[0]["feature_name"] if drivers else "General"
+
+                    # Update database
+                    update_personnel_assessment(
+                        pseudo_id, pss_result["total_score"], risk_score, risk_tier, top_driver,
+                        sleep_hours_avg=row.get("sleep_hours_avg", 6.5), company=company
+                    )
+                    log_self_assessment(
+                        pseudo_id, company, pss_result["total_score"],
+                        pss_result["category"], requested_counselor
+                    )
+
+                    # Calculate stress level progress (0-40 scale mapped to 0-100)
+                    stress_pct = min(100, (pss_result["total_score"] / 40) * 100)
+                    risk_class = "risk-low" if risk_tier == "Low" else ("risk-moderate" if risk_tier == "Moderate" else "risk-high")
+
+                    # Animated Stress-Level Progress Bar with fill animation
+                    st.markdown(f"""
+                    <div style='margin-top:1rem; padding:1rem; background:#111827; border-radius:12px; border:1px solid rgba(148,163,184,0.18); animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards; opacity: 0;'>
+                        <div style='display:flex; justify-content:space-between; margin-bottom:0.5rem;'>
+                            <span style='color:#94A3B8; font-size:0.9rem;'>Stress Level Progress</span>
+                            <span style='color:#E2E8F0; font-weight:600;'>{pss_result['total_score']}/40</span>
+                        </div>
+                        <div style='background:#1E293B; border-radius:10px; height:12px; overflow:hidden;'>
+                            <div class='stress-bar-fill' style='--stress-width: {stress_pct}%; width: {stress_pct}%;'></div>
+                        </div>
+                        <span class='{risk_class}'>{risk_tier}</span>
+                    </div>
+                    """, unsafe_allow_html=True)
+
+                    # Styled Self-Care Recommendation Cards with staggered entrance
+                    st.markdown("<h4 style='color:#E2E8F0; margin-top:1rem;'>Self-Care Guidance</h4>", unsafe_allow_html=True)
+
+                    rec_priority = "Preventive" if risk_tier == "Low" else ("Recommended" if risk_tier == "Moderate" else "Urgent")
+                    priority_class = "priority-preventive" if rec_priority == "Preventive" else ("priority-recommended" if rec_priority == "Recommended" else "priority-urgent")
+                    priority_bg = "rgba(16,185,129,0.1)" if rec_priority == "Preventive" else ("rgba(245,158,11,0.1)" if rec_priority == "Recommended" else "rgba(239,68,68,0.1)")
+                    priority_color = "#10B981" if rec_priority == "Preventive" else ("#F59E0B" if rec_priority == "Recommended" else "#EF4444")
+                    st.markdown(f"""
+                    <div class='recommendation-card {priority_class} hover-lift' style='margin-top:0.5rem; background:{priority_bg}; border-left-color:{priority_color}; animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards; opacity: 0;'>
+                        <strong style='font-size:1rem; color:{priority_color};'>[{rec_priority}] Stress Management Suggestions</strong>
+                        <p style='margin:0.5rem 0; font-size:0.9rem; color:#CBD5E1;'>{pss_result['self_care_message']}</p>
+                        <small style='color:#94A3B8;'>Remember: Your data is anonymous and protected.</small>
+                    </div>
+                    """, unsafe_allow_html=True)
+
+                    # Risk Summary
+                    st.markdown(f"""
+                    <div style='margin-top:1rem; padding:1rem; background:#111827; border-radius:12px; border:1px solid rgba(148,163,184,0.18); text-align:center; animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards; opacity: 0;'>
+                        <div style='font-size:1.5rem; font-weight:600; color:#E2E8F0;'>Risk Index: {risk_score}/100</div>
+                        <span class='{risk_class}' style='margin-top:0.5rem; display:inline-block;'>{risk_tier}</span>
+                    </div>
+                    """, unsafe_allow_html=True)
+
+                    st.success("Your self-check-in has been recorded anonymously.")
+                    st.balloons()
+
+                except Exception as e:
+                    st.error(f"Error processing submission: {str(e)}")
+
+# ============================================================================
+# View 2: Commander — Unit Readiness Dashboard (Aggregated Only)
+# ============================================================================
+elif "Commander" in role:
+    st.markdown("<h1 style='margin-top:0; color:#E2E8F0;'>📊 Commander — Unit Readiness Dashboard</h1>", unsafe_allow_html=True)
+    st.markdown("<div class='privacy-banner' style='margin:0.5rem 0;'>Strict RBAC Enforced: Individual identities, tokens, and PSS-10 responses are <strong>hidden</strong>. Showing aggregated company-level trends only for proactive workload balancing.</div>", unsafe_allow_html=True)
+
+    df = get_all_personnel()
+
+    # KPI Cards with Staggered Entrance Animations
+    col1, col2, col3, col4 = st.columns(4)
+    with col1:
+        render_kpi_card("Personnel", len(df), "Monitored", "#38BDF8", class_name="stagger-1")
+    with col2:
+        low_moderate = len(df[df["risk_tier"].isin(["Low", "Moderate"])])
+        render_kpi_card("Readiness", f"{(low_moderate/len(df)*100):.0f}%", "Low/Moderate Risk", "#10B981", class_name="stagger-2")
+    with col3:
+        high_risk = len(df[df["risk_tier"] == "High"])
+        high_coy = df[df["risk_tier"] == "High"]["company"].value_counts().idxmax() if high_risk > 0 else "None"
+        render_kpi_card("High-Risk", high_coy, "Unit Concentration", "#EF4444", class_name="stagger-3")
+    with col4:
+        avg_duty = df["weekly_duty_hours"].mean()
+        render_kpi_card("Workload", f"{avg_duty:.1f} hrs", "Avg Weekly Duty", "#F59E0B", class_name="stagger-4")
+
+    # Company Stress Risk Stacked Bar
+    st.markdown("---")
+    st.markdown("<h3 style='color:#E2E8F0; margin-top:0;'>📊 Company Stress Risk Distribution</h3>", unsafe_allow_html=True)
+
+    risk_counts = df.groupby(["company", "risk_tier"]).size().unstack(fill_value=0)
+    for tier in ["Low", "Moderate", "High"]:
+        if tier not in risk_counts.columns:
+            risk_counts[tier] = 0
+    risk_counts = risk_counts[["Low", "Moderate", "High"]]
+
+    fig = go.Figure(data=[
+        go.Bar(name='Low', x=risk_counts.index, y=risk_counts['Low'], marker_color='#10B981'),
+        go.Bar(name='Moderate', x=risk_counts.index, y=risk_counts['Moderate'], marker_color='#F59E0B'),
+        go.Bar(name='High', x=risk_counts.index, y=risk_counts['High'], marker_color='#EF4444'),
+    ])
+    fig.update_layout(
+        barmode='stack', height=400, showlegend=True, yaxis_title='Personnel Count',
+        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(color="#E2E8F0"), xaxis=dict(tickfont=dict(color="#CBD5E1"), gridcolor="rgba(148,163,184,0.1)"),
+        yaxis=dict(tickfont=dict(color="#CBD5E1")),
+        transition={'duration': 500, 'easing': 'cubic-in-out'}
+    )
+    st.plotly_chart(fig, width='stretch')
+
+    # Operational Load vs Leave Backlog (Quadrant Scatter)
+    st.markdown("<h3 style='color:#E2E8F0; margin-top:0.5rem;'>📈 Operational Load vs. Leave Backlog</h3>", unsafe_allow_html=True)
+    load_df = df.groupby("company").agg({
+        "weekly_duty_hours": "mean",
+        "days_since_last_leave": "mean"
+    }).reset_index()
+
+    fig2 = go.Figure()
+    # Burnout Danger Zone shaded rectangle (high duty hours + long leave backlog)
+    fig2.add_vrect(x0=1.5, x1=3.5, line_width=0, fillcolor="rgba(239,68,68,0.12)", layer="below")
+    fig2.add_trace(go.Scatter(
+        x=load_df["company"],
+        y=load_df["weekly_duty_hours"],
+        mode='markers+text',
+        marker=dict(size=16, color=load_df["days_since_last_leave"], colorscale='RdYlGn_r', showscale=True,
+                    colorbar=dict(title="Days<br>Since<br>Leave", tickfont=dict(color="#CBD5E1"), thickness=12)),
+        text=load_df["company"], textposition="top center",
+        textfont=dict(color="#E2E8F0", size=11),
+        line=dict(width=1, color='#1E293B'),
+        name="Avg Weekly Duty Hours"
+    ))
+    # Add threshold reference lines defining the danger zone
+    fig2.add_hline(y=55, line_dash="dash", line_color="#EF4444", line_width=1,
+                   annotation_text="Burnout Threshold (55 hrs)", annotation_font=dict(color="#EF4444", size=10))
+    fig2.update_layout(
+        height=400, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(color="#E2E8F0"),
+        xaxis=dict(title="Company", tickfont=dict(color="#CBD5E1"), gridcolor="rgba(148,163,184,0.1)"),
+        yaxis=dict(title="Avg Weekly Duty Hours", tickfont=dict(color="#CBD5E1"), gridcolor="rgba(148,163,184,0.1)"),
+        showlegend=False,
+        annotations=[dict(x=0.98, y=0.95, xref="paper", yref="paper",
+                          text="⚠ BURNOUT DANGER ZONE (High Duty + Long Leave Gap)",
+                          showarrow=False, font=dict(color="#EF4444", size=10),
+                          bgcolor="rgba(239,68,68,0.1)", bordercolor="#EF4444", borderwidth=1)],
+        transition={'duration': 500, 'easing': 'cubic-in-out'}
+    )
+    st.plotly_chart(fig2, width='stretch')
+
+    # Posting Zone Risk Breakdown
+    st.markdown("<h3 style='color:#E2E8F0; margin-top:0.5rem;'>🏔️ Risk by Posting Zone</h3>", unsafe_allow_html=True)
+    zone_df = df.groupby("posting_zone").agg({
+        "risk_score": "mean",
+        "risk_tier": lambda x: (x == "High").sum()
+    }).reset_index()
+    zone_df.columns = ["posting_zone", "avg_risk_score", "high_risk_count"]
+
+    fig3 = go.Figure(data=[
+        go.Bar(name='Avg Risk Score', x=zone_df["posting_zone"], y=zone_df["avg_risk_score"], marker_color='#F59E0B'),
+        go.Bar(name='High-Risk Personnel', x=zone_df["posting_zone"], y=zone_df["high_risk_count"], marker_color='#EF4444')
+    ])
+    fig3.update_layout(
+        barmode='group', height=400, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(color="#E2E8F0"),
+        xaxis=dict(tickfont=dict(color="#CBD5E1"), gridcolor="rgba(148,163,184,0.1)"),
+        yaxis=dict(tickfont=dict(color="#CBD5E1"), gridcolor="rgba(148,163,184,0.1)"),
+        legend=dict(font=dict(color="#CBD5E1")),
+        transition={'duration': 500, 'easing': 'cubic-in-out'}
+    )
+    st.plotly_chart(fig3, width='stretch')
+
+    # Unit-Level Strain Advisory Card
+    st.markdown("---")
+    highest_risk_coy = df.groupby("company")["risk_score"].mean().idxmax()
+    highest_risk_pct = (df[df["company"] == highest_risk_coy]["risk_tier"] == "High").mean() * 100
+    coy_high_count = len(df[(df["company"] == highest_risk_coy) & (df["risk_tier"] == "High")])
+    coy_avg_duty = df[df["company"] == highest_risk_coy]["weekly_duty_hours"].mean()
+    render_unit_strain_advisory(highest_risk_coy, coy_high_count, coy_avg_duty)
+
+# ============================================================================
+# View 3: Welfare Officer — Pseudonymized Triage & Alerts
+# ============================================================================
+elif "Welfare Officer" in role:
+    st.markdown("<h1 style='margin-top:0; color:#E2E8F0;'>👥 Welfare Officer — Pseudonymized Triage</h1>", unsafe_allow_html=True)
+    st.markdown("<div class='privacy-banner' style='margin:0.5rem 0;'>Pseudonymized tokens + SHAP drivers + intervention logging. No raw service numbers displayed.</div>", unsafe_allow_html=True)
+
+    df = get_all_personnel()
+
+    # Filter bar
+    col_f1, col_f2, col_f3 = st.columns(3)
+    with col_f1:
+        risk_filter = st.selectbox("Risk Tier", ["All", "Low", "Moderate", "High"], key="risk_filter")
+    with col_f2:
+        company_filter = st.selectbox("Company", ["All"] + list(df["company"].unique()), key="company_filter")
+    with col_f3:
+        counselor_filter = st.selectbox("Counselor Callback", ["All", "Requested", "Not Requested"], key="counselor_filter")
+
+    # Apply filters
+    filtered_df = df.copy()
+    if risk_filter != "All":
+        filtered_df = filtered_df[filtered_df["risk_tier"] == risk_filter]
+    if company_filter != "All":
+        filtered_df = filtered_df[filtered_df["company"] == company_filter]
+
+    # Add counselor request status from self_assessments
+    counselor_requested_ids = get_counselor_requests()
+    filtered_df = filtered_df.copy()
+    filtered_df["counselor_requested"] = filtered_df["pseudo_id"].apply(
+        lambda x: "Yes" if x in counselor_requested_ids else "No"
+    )
+    if counselor_filter == "Requested":
+        filtered_df = filtered_df[filtered_df["counselor_requested"] == "Yes"]
+    elif counselor_filter == "Not Requested":
+        filtered_df = filtered_df[filtered_df["counselor_requested"] == "No"]
+
+    # Add intervention status from intervention_logs (latest status per pseudo_id)
+    def get_latest_intervention_status(pseudo_id):
+        logs = get_intervention_logs(pseudo_id)
+        if len(logs) > 0:
+            return logs.iloc[-1]["status"]
+        return "No Action"
+
+    filtered_df["intervention_status"] = filtered_df["pseudo_id"].apply(get_latest_intervention_status)
+
+    # Priority Alert Queue Table
+    st.markdown("---")
+    st.subheader("🔔 Priority Alert Queue")
+
+    def risk_style(val):
+        if val == "High": return "background-color: rgba(239,68,68,0.18); color: #FCA5A5; font-weight: 600;"
+        if val == "Moderate": return "background-color: rgba(245,158,11,0.18); color: #FCD34D; font-weight: 600;"
+        return "background-color: rgba(16,185,129,0.18); color: #6EE7B7; font-weight: 600;"
+
+    display_df = filtered_df[["pseudo_id", "company", "posting_zone", "risk_score", "risk_tier", "top_driver", "counselor_requested", "intervention_status"]].copy()
+
+    # Apply styling using modern pandas Styler.map() instead of deprecated applymap()
+    styled_df = display_df.style.map(risk_style, subset=["risk_tier"])
+    st.dataframe(styled_df, width='stretch')
+
+    # Interactive Case Inspector
+    st.markdown("<h3 style='color:#E2E8F0; margin-top:0.5rem;'>🔍 Case Dossier Explorer</h3>", unsafe_allow_html=True)
+    if len(filtered_df) > 0:
+        selected_id = st.selectbox("Select Personnel for Detailed Review", filtered_df["pseudo_id"].tolist(), key="case_selector")
+
+        if selected_id:
+            record = get_personnel_by_pseudo_id(selected_id)
+            if record:
+                # HR Metric Mini-Tiles (2x3 grid) + Radial Risk Gauge side-by-side
+                risk_val = record.get("risk_score", 50)
+                tier = record.get("risk_tier", "Low")
+                pss10 = record.get("pss10_score", 0)
+
+                col_gauge, col_tiles = st.columns([1, 2])
+
+                with col_gauge:
+                    gauge_color = "#EF4444" if tier == "High" else ("#F59E0B" if tier == "Moderate" else "#10B981")
+                    fig_gauge = go.Figure(go.Indicator(
+                        mode="gauge+number",
+                        value=float(risk_val),
+                        title={'text': "STRESS RISK INDEX", 'font': {'color': '#94A3B8', 'size': 12}},
+                        number={'font': {'color': gauge_color, 'size': 34}, 'suffix': ""},
+                        gauge={
+                            'axis': {'range': [0, 100], 'tickcolor': '#64748B', 'tickfont': {'color': '#64748B', 'size': 9}},
+                            'bar': {'color': gauge_color, 'thickness': 0.28},
+                            'bgcolor': "rgba(0,0,0,0)",
+                            'borderwidth': 0,
+                            'steps': [
+                                {'range': [0, 40], 'color': 'rgba(16,185,129,0.18)'},
+                                {'range': [40, 70], 'color': 'rgba(245,158,11,0.18)'},
+                                {'range': [70, 100], 'color': 'rgba(239,68,68,0.18)'}
+                            ]
+                        }
+                    ))
+                    fig_gauge.update_layout(
+                        height=250, paper_bgcolor="rgba(0,0,0,0)",
+                        font=dict(color="#E2E8F0"),
+                        margin=dict(t=45, b=15, l=25, r=25)
+                    )
+                    st.plotly_chart(fig_gauge, width='stretch')
+
+                with col_tiles:
+                    metric_templates = [
+                        ("📊", "Risk Index", f"{risk_val:.1f}", "#EF4444" if tier == "High" else ("#F59E0B" if tier == "Moderate" else "#10B981")),
+                        ("⏱️", "Duty Hrs", f"{record.get('weekly_duty_hours', 0):.0f}", "#38BDF8"),
+                        ("🏖️", "Days Since Leave", f"{record.get('days_since_last_leave', 0)}", "#F59E0B"),
+                        ("🚫", "Denied Leaves", f"{record.get('leave_requests_denied', 0)}", "#EF4444"),
+                        ("🏔️", "Hard Posting Mos", f"{record.get('hard_posting_months', 0)}", "#8B5CF6"),
+                        ("💺", "Sleep Hrs", f"{record.get('sleep_hours_avg', 0):.1f}", "#10B981")
+                    ]
+                    tiles_html = "<div style='display:flex; gap:0.6rem; flex-wrap:wrap; align-content:center; height:100%;'>"
+                    for icon, label, val, color in metric_templates:
+                        tiles_html += f"""
+                        <div style='background:#111827; border:1px solid rgba(148,163,184,0.18); border-radius:10px; padding:0.8rem 0.5rem; flex:1 1 30%; min-width:110px; text-align:center;'>
+                            <div style='font-size:1.25rem;'>{icon}</div>
+                            <div style='font-size:0.7rem; color:#94A3B8; text-transform:uppercase; letter-spacing:0.05em;'>{label}</div>
+                            <div style='font-weight:700; color:{color}; font-size:1.05rem;'>{val}</div>
+                        </div>"""
+                    tiles_html += "</div>"
+                    st.markdown(tiles_html, unsafe_allow_html=True)
+
+                # SHAP Divergence Bar Chart with Smooth Transitions
+                drivers = get_shap_drivers(pd.Series(record))
+
+                # Sort by absolute value
+                drivers_sorted = sorted(drivers, key=lambda x: abs(x["shap_value"]), reverse=True)[:8]
+                features = [d["feature_name"] for d in drivers_sorted]
+                shap_vals = [d["shap_value"] for d in drivers_sorted]
+
+                # Diverging colors: red for risk-increasing, green for protective
+                fig_shap = go.Figure(go.Bar(
+                    x=shap_vals,
+                    y=features,
+                    orientation='h',
+                    marker_color=['#EF4444' if v > 0 else '#10B981' for v in shap_vals],
+                    text=[f'{v:.3f}' for v in shap_vals],
+                    textposition='auto',
+                    textfont=dict(color='#E2E8F0', size=11)
+                ))
+                fig_shap.update_layout(
+                    height=400,
+                    paper_bgcolor="rgba(0,0,0,0)",
+                    plot_bgcolor="rgba(0,0,0,0)",
+                    font=dict(color="#E2E8F0"),
+                    xaxis=dict(title="SHAP Value (Positive = Risk)", tickfont=dict(color="#CBD5E1")),
+                    yaxis=dict(tickfont=dict(color="#CBD5E1")),
+                    showlegend=False,
+                    margin=dict(l=100, r=50, t=30, b=30),
+                    transition={'duration': 500, 'easing': 'cubic-in-out'}
+                )
+                st.plotly_chart(fig_shap, width='stretch')
+
+                # Styled Intervention Cards with Hover & Staggered Entrance
+                st.markdown("<h4 style='color:#E2E8F0;'>💡 Auto-Generated Welfare Recommendations</h4>", unsafe_allow_html=True)
+                recs = generate_recommendations(
+                    tier, risk_val, drivers, record.get("pss10_score")
+                )
+
+                priority_colors = {
+                    "Urgent": ("rgba(239,68,68,0.08)", "#EF4444", "#FCA5A5"),
+                    "Recommended": ("rgba(245,158,11,0.08)", "#F59E0B", "#FCD34D"),
+                    "Preventive": ("rgba(16,185,129,0.08)", "#10B981", "#6EE7B7")
+                }
+                owner_colors = {
+                    "Welfare Officer": "#38BDF8",
+                    "Company Commander (Unit-Level)": "#F59E0B",
+                    "Unit Counselor": "#10B981"
+                }
+
+                for i, rec in enumerate(recs):
+                    bg_color, border_color, text_color = priority_colors.get(rec["priority"],
+                        ("rgba(16,185,129,0.08)", "#10B981", "#6EE7B7"))
+                    owner_color = owner_colors.get(rec["owner"], "#94A3B8")
+                    st.markdown(f"""
+                    <div class='recommendation-card hover-lift' style='
+                        background: {bg_color};
+                        border-left: 4px solid {border_color};
+                        padding: 1rem;
+                        margin: 0.75rem 0;
+                        border-radius: 0 12px 12px 0;
+                        border: 1px solid rgba(148,163,184,0.15);
+                        animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) {0.08 + (i * 0.08)}s forwards;
+                        opacity: 0;
+                    '>
+                        <div style='display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;'>
+                            <strong style='font-size:0.95rem; color:{text_color};'>[{rec['priority']}] {rec['action_title']}</strong>
+                            <span style='background:rgba(56,189,248,0.12); color:{owner_color}; padding:4px 10px; border-radius:8px; font-size:11px; font-weight:600;'>owner: {rec['owner']}</span>
+                        </div>
+                        <p style='margin:0; color:#CBD5E1; font-size:0.9rem;'>{rec['rationale']}</p>
+                    </div>
+                    """, unsafe_allow_html=True)
+
+                # Intervention Action Form (Clean Logging Panel)
+                st.markdown("<h4 style='color:#E2E8F0; margin-top:1rem;'>📝 Log Intervention Action</h4>", unsafe_allow_html=True)
+                with st.form("intervention_form", clear_on_submit=True):
+                    action = st.text_input("Action Taken", placeholder="e.g., Scheduled counseling session, Connected to family support...")
+                    status = st.selectbox("Status", ["Outreach Initiated", "Resolved", "Pending"], index=0)
+                    notes = st.text_area("Confidential Notes", placeholder="Details for welfare file...", height=80)
+
+                    if st.form_submit_button("Log Action", type="primary", width='stretch'):
+                        log_intervention(selected_id, action, status, notes)
+                        st.success(f"Intervention logged for {selected_id}")
+
+                # Intervention history
+                int_logs = get_intervention_logs(selected_id)
+                if len(int_logs) > 0:
+                    st.markdown("<h5 style='color:#E2E8F0;'>📋 Intervention History</h5>", unsafe_allow_html=True)
+                    st.dataframe(int_logs[["action_taken", "status", "notes", "updated_at"]], width='stretch', hide_index=True)
+
+# ============================================================================
+# View 4: System Audit — ML Performance, SHAP & Research
+# ============================================================================
+elif "System Audit" in role:
+    st.markdown("<h1 style='margin-top:0; color:#E2E8F0;'>🔬 System Audit — ML Performance & Research</h1>", unsafe_allow_html=True)
+    st.markdown("<div class='privacy-banner' style='margin:0.5rem 0;'>Model metrics, SHAP explanations, and verified research references.</div>", unsafe_allow_html=True)
+
+    # Model Performance Metrics
+    st.markdown("---")
+    st.subheader("📊 Model Performance Metrics")
+
+    col_m1, col_m2, col_m3 = st.columns(3)
+    with col_m1:
+        render_kpi_card("Accuracy", f"{metrics['accuracy']*100:.1f}%", "Target: >80%", "#10B981", "ML Quality", class_name="stagger-1")
+    with col_m2:
+        render_kpi_card("High-Risk Recall", f"{metrics['high_risk_recall']*100:.1f}%", "Target: >80%", "#EF4444", "Safety Critical", class_name="stagger-2")
+    with col_m3:
+        render_kpi_card("Macro F1", f"{metrics['macro_f1']:.3f}", "Balanced Performance", "#F59E0B", class_name="stagger-3")
+
+    # Styled Confusion Matrix with Smooth Transitions
+    st.markdown("<h3 style='color:#E2E8F0; margin-top:0.5rem;'>📊 Confusion Matrix</h3>", unsafe_allow_html=True)
+    cm = metrics["confusion_matrix"]
+    fig_cm = go.Figure(data=go.Heatmap(
+        z=cm,
+        x=["Low", "Moderate", "High"],
+        y=["Low", "Moderate", "High"],
+        colorscale="Blues",
+        texttemplate="%{z}",
+        textfont={"size": 14},
+        colorbar=dict(title="Count")
+    ))
+    fig_cm.update_layout(
+        height=400,
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(color="#E2E8F0"),
+        xaxis=dict(tickfont=dict(color="#CBD5E1")),
+        yaxis=dict(tickfont=dict(color="#CBD5E1")),
+        yaxis_autorange="reversed",
+        title="Actual vs. Predicted Risk Classes",
+        title_font=dict(color="#E2E8F0", size=16),
+        transition={'duration': 500, 'easing': 'cubic-in-out'}
+    )
+    st.plotly_chart(fig_cm, width='stretch')
+
+    # Global SHAP Feature Importance with Smooth Transitions
+    st.markdown("<h3 style='color:#E2E8F0; margin-top:0.5rem;'>📈 Global SHAP Feature Importance</h3>", unsafe_allow_html=True)
+    importance = metrics["global_feature_importance"]
+    fig_imp = go.Figure(go.Bar(
+        x=list(importance.values()),
+        y=list(importance.keys()),
+        orientation='h',
+        marker_color=['#EF4444' if v > 0 else '#10B981' for v in importance.values()],
+        text=[f'{v:.4f}' for v in importance.values()],
+        textposition='auto',
+        textfont=dict(color='#E2E8F0', size=11)
+    ))
+    fig_imp.update_layout(
+        height=400,
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(color="#E2E8F0"),
+        xaxis=dict(title="Mean |SHAP Value|", tickfont=dict(color="#CBD5E1")),
+        yaxis=dict(tickfont=dict(color="#CBD5E1")),
+        showlegend=False,
+        margin=dict(l=100, r=50, t=30, b=30),
+        transition={'duration': 500, 'easing': 'cubic-in-out'}
+    )
+    st.plotly_chart(fig_imp, width='stretch')
+
+    # Research References as Clean Citation Cards
+    st.markdown("<h3 style='color:#E2E8F0; margin-top:0.5rem;'>📚 Verified Research References</h3>", unsafe_allow_html=True)
+
+    references = [
+        {
+            "title": "Sharma, Kesar & Zehra (2024)",
+            "doi": "DOI: 10.51470/JEZ.2024.27.2.1977",
+            "impact": "Documents 143-157 CAPF suicides annually"
+        },
+        {
+            "title": "PMC12768002",
+            "doi": "PubMed Central",
+            "impact": "60% stigma prevents mental health care seeking"
+        },
+        {
+            "title": "PMC3532328",
+            "doi": "PubMed Central",
+            "impact": "Anonymous forms increase PTSD disclosure 3× (4.8% vs 1.7%)"
+        },
+        {
+            "title": "PMC12006935",
+            "doi": "PubMed Central",
+            "impact": "Data protection distrust drives underreporting"
+        },
+        {
+            "title": "Mittal et al. (2022)",
+            "doi": "Nature Digital Medicine",
+            "impact": "SHAP explains ML in healthcare decisions"
+        },
+        {
+            "title": "Kahfi et al. (2025)",
+            "doi": "Journal of Occupational Health",
+            "impact": "Explainable AI for occupational stress"
+        },
+        {
+            "title": "Cohen et al. (1983)",
+            "doi": "Journal of Personality Assessment",
+            "impact": "Original PSS-10 validation scale"
+        }
+    ]
+
+    for ref in references:
+        st.markdown(f"""
+        <div style='
+            background: #111827;
+            border: 1px solid rgba(148,163,184,0.18);
+            border-radius: 12px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+        '>
+            <div style='font-weight:600; color:#FFFFFF; margin-bottom:0.25rem;'>{ref['title']}</div>
+            <div style='color:#94A3B8; font-size:0.9rem; margin-bottom:0.25rem;'><em>{ref['doi']}</em></div>
+            <div style='color:#CBD5E1; font-size:0.9rem;'>{ref['impact']}</div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.markdown("<p style='color:#64748B; font-size:0.85rem; margin-top:1rem; padding:1rem; background:#111827; border-radius:12px;'>*All data processed locally. No external APIs or cloud storage.*</p>", unsafe_allow_html=True)
+
+# ============================================================================
+# Footer
+# ============================================================================
+st.markdown("---")
+st.markdown("<div style='text-align:center; color:#64748b; font-size:0.85rem;'>" +
+            "SAHAYAK-AI v1.0 | Built for CAPF Welfare System Modernization | " +
+            f"Last updated: {dt.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}</div>",
+            unsafe_allow_html=True)

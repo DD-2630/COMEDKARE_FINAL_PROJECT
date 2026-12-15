@@ -1,0 +1,36 @@
+{
+  "model_type": "XGBoost",
+  "accuracy": 0.8958,
+  "macro_f1": 0.8972,
+  "high_risk_recall": 1.0,
+  "high_risk_precision": 0.9,
+  "confusion_matrix": [
+    [
+      22,
+      2,
+      0
+    ],
+    [
+      2,
+      12,
+      1
+    ],
+    [
+      0,
+      0,
+      9
+    ]
+  ],
+  "global_feature_importance": {
+    "Weekly Duty Hours": 0.29400843381881714,
+    "Days Since Last Leave": 0.1414153277873993,
+    "Denied Leave Requests": 0.10977497696876526,
+    "Hard Posting Tenure (Mos)": 0.1391517072916031,
+    "Night Shift Ratio": 0.05248402804136276,
+    "Transfers in 3 Years": 0.05917762219905853,
+    "Family Separation (Mos)": 0.06353884190320969,
+    "Average Sleep Hours": 0.08799944072961807,
+    "PSS-10 Stress Score": 0.05244961380958557
+  },
+  "median_pss10_imputed": 17.0
+}
