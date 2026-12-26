@@ -168,7 +168,3 @@ This prototype intentionally does **NOT** include:
 - Docker/Kubernetes configurations
 
 ---
-
-## 🤝 Attribution
-
-Co-Authored-By: Claude Code <noreply@anthropic.com>
