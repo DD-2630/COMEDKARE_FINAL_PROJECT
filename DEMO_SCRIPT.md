@@ -1,50 +1,61 @@
-# SAHAYAK-AI Demo Script: 5-Minute Mentor Presentation Flow
+# SAHAYAK AI | Three minutes at the booth
 
-## Minute 0-1: The CAPF Crisis & Why Reactive Systems Fail
-- **Problem:** Uniformed personnel face high occupational stress (extended deployments, long hours, family separation). Current welfare systems fail because they're **reactive** - only detecting crises after they occur.
-- **Data Point:** 143 CAPF suicides in 2020, 157 in 2021, 136 in 2022, 71 by mid-2023 (Sharma et al., DOI `10.51470/JEZ.2024.27.2.1977`).
-- **Root Cause:** 
-  1. **Reactive Blindness:** Distress detected only after crises
-  2. **Stigma & Underreporting:** 60% of personnel avoid care due to stigma (PMC12768002)
-  3. **Black-Box Distrust:** Welfare officers won't act on opaque AI scores
-  4. **Disconnected Workflows:** HR workload data siloed from mental wellness check-ins
+## Before judging
 
-## Minute 1-2: Live Jawan PSS-10 Self-Check-In
-- **Mobile Interface:** Secure 3-column layout simulating smartphone screen
-- **Privacy First:** Service number → instantly shows **SHA-256 Pseudonymous Token** (`CAPF-XXXXXXXX`)
-  - *Critical reassurance:* "Your identity is hashed before storage. Your Commander never sees your individual answers."
-- **Action:** Jawan submits 10-question PSS-10 scale (0-4 Likert)
-- **Outcome:** Instant ML prediction + self-care guidance with animated stress meter
+Install [the APK](dist/Sahayak.apk) and open it in airplane mode on your own phone. On the laptop use **Start Sahayak.cmd** and open [Commander](http://127.0.0.1:4174). Keep both devices on the same sample week. The local inbox stays on the phone. Each device is independent.
 
-## Minute 2-3: Commander View - Aggregated Readiness Dashboard
-- **Privacy Lock Banner:** "Strict RBAC Enforced: Individual identities, tokens, and PSS-10 responses are hidden from Command. Showing aggregated company-level trends only for proactive workload balancing."
-- **KPI Cards:** Total Personnel Monitored, Force Readiness (%), High-Risk Unit Concentration, Avg Weekly Duty Hours
-- **Visuals:**
-  1. **Company Stress Heatmap:** Alpha (Peace) vs. Charlie (Hard/High-Altitude) stress distribution
-  2. **Operational Load Chart:** Duty hours vs. days since last leave
-  3. **Posting Zone Comparison:** Peace vs. Semi-Field vs. Hard/High-Altitude risk
-- **Actionable Insight:** Auto-flags highest-strain company (Charlie Coy) for macro-level roster rotation
+On each device use **Demo → Reset demonstration** to clear the previous rehearsal. Switch the phone back to **Check-in**. **Demo → Replay intro** shows the skippable opening unless reduced motion is on. The sun or moon changes the theme. **Try a role** opens swipeable cards with arrow buttons.
 
-## Minute 3-4: Welfare Officer Triage & Intervention
-- **Alert Queue:** Filter by risk tier, company, and counselor request
-- **Case Inspector:** 
-  - Left: Risk Index gauge + HR snapshot (duty hours, leave gap, PSS-10 score)
-  - Right: **SHAP Explanation Bar Chart** (red = risk-pushing, green = protective factors)
-  - Below: **Non-Punitive Recommendations** with priority/rationale/owner cards
-- **Action:** Log intervention (e.g., "Scheduled counseling session") → status updates to "Outreach Initiated" in SQLite
+Open [the short PowerPoint](dist/SAHAYAK-AI.pptx) and add your team slide after the cover. For a three-minute slot, show the cover, do the live demo and keep slides 2–9 ready for questions or as a backup. End on the panel challenge. Each slide has notes.
 
-## Minute 4-5: System Audit & Research Validation
-- **Metrics Dashboard:** 
-  - **Accuracy > 80%** 
-  - **High-Risk Recall > 80%** (critical for safety)
-  - Confusion Matrix with smooth transitions
-  - Global SHAP Feature Importance (red/green diverging colors)
-- **Research References:** 
-  - Sharma et al. 2024 (suicide statistics)
-  - PMC12768002 (stigma data)
-  - PMC3532328 (anonymous disclosure)
-  - Cohen et al. 1983 (PSS-10 validation)
-  - SHAP explanations (Mittal et al. 2022; Kahfi et al. 2025)
-- **Q&A Prep:** Handle common questions about privacy, false negatives, and deployment readiness
+## 0:00–0:20 | Give the panel a situation
 
-**Demo Tip:** Use `st.plotly_chart(..., transition={'duration': 500, 'easing': 'cubic-in-out'})` for smooth visual transitions. All animations use CSS `fadeSlideUp` with staggered delays (0.05s-0.24s) for professional polish.
+“Imagine you’ve just finished a night shift. You’d like a private conversation. Can you ask for one without giving your commander your test results?”
+
+Give the first judge the phone. Ask the second to act as a welfare officer. Explain that all personnel records are fictional and this is an independent student prototype.
+
+## 0:20–1:05 | First judge, jawan
+
+“Choose Colour focus. Tap the colour of the ink, even when the word says something else. Then tap My report.”
+
+Point out the eight response times and accuracy. Let them skip the activity if they prefer. Tap **Request a conversation → Add to demo inbox**. No survey is required. If demonstrating the optional total, use **Start self-assessment → Use sample answers** first. The sharing box starts unchecked.
+
+“Only the request and any survey total you choose go to Welfare. None of your game results go there.”
+
+Tap **Hand to welfare officer** before passing the phone. This clears the private report and opens the local request queue. If the inbox is protected, the officer must unlock it.
+
+## 1:05–1:45 | Second judge, welfare officer
+
+“Open the request. Our sample jawan in Bravo worked 59.5 hours this week and last took leave 70 days ago. What would you offer?”
+
+Scroll to the selected case. Show the 30 simulated days, the sustained workload flag and the model explanation. Low survey totals and long hours can coexist. Avoid guessing anyone’s motives. Choose **Outreach started → Log action**, then **Follow-ups**. No message reaches a real counsellor.
+
+## 1:45–2:35 | Commander on the laptop
+
+“Charlie carries 159 of the 390 night assignments. Can we spread them without cutting patrol hours?”
+
+Click **Rebalance roster → Inspect daily checks**. Charlie moves to 117 nights and gains 21 leave days. Alpha picks up 40 nights and gives up 21 leave days. All seven days retain coverage counts and the week stays at 9,272 patrol hours. The commander must still check individual rest and qualifications. This is a separate company planning example. A private request never changes the roster.
+
+## 2:35–3:00 | Earn trust
+
+Open **Audit**. “The model missed one of nine high-tier cases and raised one high-tier false alarm on 48 synthetic test profiles. A person can always ask for help directly. In a supervised pilot we’d measure missed requests, time to first contact and repeat night duty.”
+
+## If the judges want to keep playing
+
+- **Signal memory** flashes 3, 4 and 5 numbers. Repeat each sequence in order. **Reaction test** uses five random targets and counts early taps. **Breathing break** guides three 10-second cycles. All are optional.
+- **Camera check** runs for 15 seconds after setup. Ask first, keep bystanders out of frame and face steady light. Look for the waveform, pulse estimate, blink count and closed-eye fraction. Insufficient samples can withhold the estimate.
+- **Voice check** runs for 10 seconds. Describe a familiar place without names. Show the spectrum, pitch variation, voiced time and average energy. Use **Use sample** in a noisy room or if permissions fail. Samples carry a label.
+- **Check demo ID** compares the signed Bravo card with DEMO-042. Choose the Alpha card with the same number selected and run the check again. A mismatch fails. A real enrolment would require an authorised unit to verify the person against its records and bind a sign-in credential.
+- **Commander → Constraints** lets a judge lock Charlie or lower the night cap to 10. Show the infeasibility message. No proposal overrides an impossible constraint.
+
+## Judge questions
+
+**Can a commander see individuals?** The commander screen and CSV expose company totals. This exhibition build includes open demo roles and synthetic data. Enable **Demo → Protect inbox** to require a local passphrase for requests and actions. A real deployment would need authenticated roles, independent authorization and managed devices.
+
+**Why omit an HRV or vocal stress score?** A short capture is sensitive to light, frame rate and movement. Voice and reaction time also depend on the device and setting. A booth reading is insufficient evidence of distress or concealment. See [rPPG measurement conditions](https://pubmed.ncbi.nlm.nih.gov/34960451/) and [research on voice and stress judgments](https://pubmed.ncbi.nlm.nih.gov/33302780/).
+
+**Are the questionnaire thresholds clinical?** No. [Carnegie Mellon's scale guidance](https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/) describes the PSS as a measure without diagnostic cutoffs. The workload review threshold is a demonstration rule. Check the linked permission process for your intended use before running the survey with volunteers.
+
+**What is the cost?** No wearable, paid API or hosted inference service is needed for this demonstration. Deployment costs would include devices, training, security operations, integration and independent evaluation.
+
+**What if Wi-Fi fails?** The signed Android build contains the app, sample, fonts, camera model and processing code. Use USB before the event. The laptop needs Node and the project files. No internet is needed at the booth.

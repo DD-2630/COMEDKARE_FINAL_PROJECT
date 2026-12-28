@@ -1,0 +1,17 @@
+.build/
+/dist/*
+!/dist/Sahayak.apk
+!/dist/Sahayak.apk.sha256
+!/dist/SAHAYAK-AI.pptx
+!/dist/Sahayak-Booth.zip
+node_modules/
+*.jks
+*.keystore
+*.idsig
+*.py[cod]
+__pycache__/
+.pytest_cache/
+.venv/
+*.db-journal
+*.db-wal
+*.db-shm
